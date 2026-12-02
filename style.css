@@ -1,0 +1,680 @@
+/* ==========================================================================
+1. RESET & THEME VARIABLES (Pageant Pink + Betty Boop + Miraculous Ladybug)
+   ========================================================================== */
+:root {
+  --pink-bg: #ffd6e7;
+  --pink-soft: #fff0f6;
+  --pink-hot: #f9267e;
+  --pink-deep: #f27eac;
+  --ladybug-red: #f78ea0;
+  --ladybug-black: #18181b;
+  --gold-crown: #fbbf24;
+  --gold-light: #fef08a;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Quicksand', 'Segoe UI', sans-serif;
+  background-color: var(--pink-bg);
+  /* Subtle Miraculous Ladybug & Pageant Polka-Dot Pattern */
+  background-image: 
+    radial-gradient(rgba(212, 94, 114, 0.14) 3px, transparent 3px),
+    radial-gradient(rgba(24, 24, 27, 0.08) 2px, transparent 2px);
+  background-size: 48px 48px;
+  background-position: 0 0, 24px 24px;
+  color: #ec207c;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+2. NAVIGATION BAR (Sticky with Social Pills)
+   ========================================================================== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 6%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--pink-hot);
+  box-shadow: 0 4px 20px rgba(255, 30, 122, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Lobster', cursive;
+  font-size: 1.5rem;
+  color: var(--pink-hot);
+  text-shadow: 1px 1px 0px var(--ladybug-black);
+  letter-spacing: 0.5px;
+}
+
+.logo small {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--ladybug-red);
+  color: var(--white);
+  padding: 2px 7px;
+  border-radius: 99px;
+  text-shadow: none;
+  vertical-align: middle;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ladybug-black);
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.nav-links a:not(.nav-social):hover {
+  color: var(--pink-hot);
+  transform: translateY(-1px);
+}
+
+.nav-links a:not(.nav-social)::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--ladybug-red), var(--pink-hot));
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.nav-links a:not(.nav-social):hover::after {
+  width: 100%;
+}
+
+/* Nav Social Pills (Facebook & TikTok) */
+.nav-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem !important;
+  font-weight: 700;
+  color: var(--white) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.fb-pill {
+  background: linear-gradient(135deg, #1877f2, #c95686);
+}
+
+.tt-pill {
+  background: linear-gradient(135deg, #18181b, #e87f90);
+}
+
+.nav-social:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 14px rgba(255, 30, 122, 0.35);
+}
+
+/* ==========================================================================
+3. HERO BANNER (Beauty Queen Sash + Betty Boop + Ladybug Spots)
+   ========================================================================== */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 3.8rem 1.5rem 4.2rem;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(24, 24, 27, 0.22) 10px, transparent 11px),
+    radial-gradient(circle at 85% 25%, rgba(24, 24, 27, 0.22) 14px, transparent 15px),
+    radial-gradient(circle at 22% 80%, rgba(24, 24, 27, 0.18) 12px, transparent 13px),
+    radial-gradient(circle at 78% 75%, rgba(24, 24, 27, 0.2) 9px, transparent 10px),
+    linear-gradient(135deg, #c50857 0%, #e39ba8 52%, #ff5ca1 100%);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 5px solid var(--gold-crown);
+  box-shadow: 0 10px 30px rgba(230, 0, 38, 0.25);
+}
+
+.hero-sash {
+  background: rgba(24, 24, 27, 0.85);
+  color: var(--gold-light);
+  border: 1.5px solid var(--gold-crown);
+  padding: 0.35rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.1rem;
+}
+
+.tiara-top {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  font-size: 2.2rem;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+  z-index: 5;
+  animation: crownFloat 3s ease-in-out infinite;
+}
+
+.ladybug-pin {
+  position: absolute;
+  bottom: 6px;
+  right: 4px;
+  background: var(--white);
+  border: 2.5px solid var(--ladybug-black);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateX(-50%) rotate(-6deg) translateY(0); }
+  50% { transform: translateX(-50%) rotate(4deg) translateY(-5px); }
+}
+
+.hero-avatar {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--gold-crown);
+  outline: 4px solid var(--ladybug-black);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease;
+}
+
+.hero-avatar:hover {
+  transform: scale(1.06);
+}
+
+.hero h1 {
+  font-family: 'Lobster', cursive;
+  font-size: 2.75rem;
+  font-weight: 400;
+  margin-bottom: 0.45rem;
+  text-shadow: 2px 3px 0px var(--ladybug-black);
+  letter-spacing: 0.5px;
+}
+
+.hero .highlight {
+  color: var(--gold-light);
+}
+
+.hero .subtitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  opacity: 0.96;
+  margin-bottom: 1.8rem;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.35rem 1.25rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* ==========================================================================
+4. BUTTONS & UI COMPONENTS
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background-color: var(--white);
+  color: var(--pink-deep);
+  border: 2.5px solid var(--gold-crown);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-light);
+  color: var(--ladybug-black);
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  background-color: var(--ladybug-black);
+  color: var(--white);
+  border: 2.5px solid var(--white);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.btn-secondary:hover {
+  background-color: var(--pink-hot);
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+5. MAIN CONTENT & CARDS
+   ========================================================================== */
+.container {
+  max-width: 960px;
+  margin: 2.6rem auto;
+  padding: 0 1.4rem;
+}
+
+.card {
+  background-color: var(--white);
+  padding: 2.4rem;
+  margin-bottom: 2.2rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(255, 30, 122, 0.12);
+  border: 3px solid #ff9ec7;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.3rem;
+}
+
+.card h2 {
+  font-family: 'Lobster', cursive;
+  font-size: 1.95rem;
+  font-weight: 400;
+  color: var(--pink-deep);
+  position: relative;
+  display: inline-block;
+  letter-spacing: 0.4px;
+}
+
+.card h2::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ladybug-red), var(--pink-hot), var(--gold-crown));
+  border-radius: 4px;
+}
+
+.boop-stamp {
+  background: var(--pink-soft);
+  color: var(--ladybug-red);
+  border: 1.5px dashed var(--ladybug-red);
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.about-content p {
+  font-size: 1.06rem;
+  color: #4a152c;
+}
+
+/* ==========================================================================
+6. SKILLS BADGES
+   ========================================================================== */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+
+.tag {
+  background: linear-gradient(135deg, #fff0f6, #ffe0ed);
+  color: var(--pink-deep);
+  border: 2px solid #ff85b8;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.tag:hover {
+  background: linear-gradient(135deg, var(--ladybug-red), var(--pink-hot));
+  color: var(--white);
+  border-color: var(--ladybug-black);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 5px 12px rgba(230, 0, 38, 0.25);
+}
+
+/* ==========================================================================
+7. ACHIEVEMENTS & PAGEANTRY GRID
+   ========================================================================== */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.project-box {
+  background: linear-gradient(180deg, #fff7fa 0%, #ffeaf2 100%);
+  padding: 1.25rem;
+  border-radius: 18px;
+  border: 2.5px solid #ff9ec7;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-box:hover {
+  transform: translateY(-6px);
+  border-color: var(--ladybug-red);
+  box-shadow: 0 14px 28px rgba(230, 0, 38, 0.18);
+}
+
+.img-frame {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.card-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.corner-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--white);
+  border: 2px solid var(--ladybug-black);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.project-box h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--ladybug-red);
+  font-size: 1.28rem;
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+
+.project-box p {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #591c38;
+  margin-bottom: 0.45rem;
+}
+
+/* ==========================================================================
+8. SOCIAL HUB CARDS (Facebook & TikTok)
+   ========================================================================== */
+.social-intro {
+  color: #591c38;
+  font-weight: 600;
+  margin-bottom: 1.3rem;
+}
+
+.social-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--white);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 2.5px solid var(--ladybug-black);
+}
+
+.fb-card {
+  background: linear-gradient(135deg, #1877f2 0%, #ff1e7a 100%);
+}
+
+.tt-card {
+  background: linear-gradient(135deg, #18181b 0%, #e60026 100%);
+}
+
+.social-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(255, 30, 122, 0.3);
+}
+
+.social-icon-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.social-info h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.social-info p {
+  font-size: 0.86rem;
+  opacity: 0.92;
+  margin-bottom: 0.35rem;
+}
+
+.visit-link {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+9. CONTACT DROPDOWN MENU
+   ========================================================================== */
+.contact-subtext {
+  color: #591c38;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.contact-dropdown {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.8rem;
+}
+
+.contact-btn {
+  background: linear-gradient(135deg, var(--ladybug-red), var(--pink-hot));
+  color: var(--white);
+  padding: 0.9rem 1.9rem;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  border: 2.5px solid var(--ladybug-black);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(230, 0, 38, 0.3);
+  transition: all 0.25s ease;
+}
+
+.contact-btn:hover {
+  background: linear-gradient(135deg, var(--pink-hot), var(--ladybug-red));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(230, 0, 38, 0.4);
+}
+
+.contact-menu {
+  display: none;
+  position: absolute;
+  top: 118%;
+  left: 0;
+  min-width: 315px;
+  background-color: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(255, 30, 122, 0.25);
+  border: 2.5px solid var(--pink-hot);
+  overflow: hidden;
+  z-index: 50;
+}
+
+.contact-menu.show {
+  display: block;
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.contact-item {
+  display: block;
+  padding: 0.9rem 1.2rem;
+  color: var(--ladybug-black);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-bottom: 1px solid #ffe0ed;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  word-break: break-all;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item:hover {
+  background-color: var(--pink-soft);
+  color: var(--ladybug-red);
+}
+
+/* ==========================================================================
+10. FOOTER & SPARKLES
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 2.2rem 1rem;
+  background: var(--ladybug-black);
+  color: var(--white);
+  font-size: 0.95rem;
+  border-top: 5px solid var(--pink-hot);
+  margin-top: 3rem;
+}
+
+.footer-icons {
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: 6px;
+}
+
+.footer-tagline {
+  color: #ff9ec7;
+  font-size: 0.84rem;
+  margin-top: 0.3rem;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.15rem;
+  z-index: 9999;
+  animation: sparkleFade 1s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% { opacity: 1; transform: translateY(0) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-35px) scale(1.35); }
+}
+
+/* ==========================================================================
+11. RESPONSIVE DESIGN (MOBILE ADAPTATION)
+   ========================================================================== */
+@media (max-width: 720px) {
+  nav {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem 4%;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .contact-menu {
+    min-width: 270px;
+  }
+}
+
+
